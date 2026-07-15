@@ -138,7 +138,7 @@ export class RidesService {
       { rideId: ride.id, attempt },
       {
         delay: timeoutMs,
-        jobId: `${ride.id}:${attempt}`,
+        jobId: `${ride.id}-${attempt}`,
         removeOnComplete: true,
         removeOnFail: true,
       },
@@ -181,7 +181,7 @@ export class RidesService {
    * once a ride is assigned so the delayed job doesn't fire needlessly later).
    */
   async cancelTimeoutJob(rideId: string, attempt: number): Promise<void> {
-    const job = await this.timeoutQueue.getJob(`${rideId}:${attempt}`);
+    const job = await this.timeoutQueue.getJob(`${rideId}-${attempt}`);
     if (job) await job.remove().catch(() => undefined);
   }
 
