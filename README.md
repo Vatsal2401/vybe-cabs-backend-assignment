@@ -296,3 +296,5 @@ for versioned TypeORM migrations.
 - `CANCELLED` / `COMPLETED` ride states exist in the enum for completeness but
   aren't wired to endpoints — out of scope for the driver-allocation workflow
   this assignment targets.
+
+<img width="1637" height="362" alt="image" src="https://github.com/user-attachments/assets/1cdcd77f-aa72-4255-9f26-56e0258e1925" />
